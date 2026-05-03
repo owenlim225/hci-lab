@@ -7,8 +7,17 @@ import { User } from "@/lib/backend/types";
 
 const AUTH_HEADER = "x-gdc-auth";
 
-function computeSignature(userId: string, secret: string): string {
+export function computeSignature(userId: string, secret: string): string {
   return crypto.createHmac("sha256", secret).update(userId).digest("hex");
+}
+
+/** Full value for the `x-gdc-auth` header: `userId.signatureHex`. */
+export function buildAuthHeaderValue(userId: string): string {
+  const secret = process.env.GDC_API_AUTH_SECRET;
+  if (!secret) {
+    throw new AppError("Server auth is not configured", 500);
+  }
+  return `${userId}.${computeSignature(userId, secret)}`;
 }
 
 export function requireUser(request: NextRequest): User {

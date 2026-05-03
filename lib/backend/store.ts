@@ -1,15 +1,62 @@
-import { ContentItem, LinkedAccount, SyncLog, User } from "@/lib/backend/types";
+import {
+  ContentItem,
+  FoodOrder,
+  LinkedAccount,
+  MenuItem,
+  SyncLog,
+  User,
+} from "@/lib/backend/types";
 
 const nowIso = () => new Date().toISOString();
 
 const users: User[] = [
-  { id: "member-1", email: "member@gdc.local", displayName: "GDC Member", role: "member" },
-  { id: "admin-1", email: "admin@gdc.local", displayName: "GDC Admin", role: "admin" },
+  { id: "member-1", email: "member@example.local", displayName: "Member", role: "member" },
+  { id: "admin-1", email: "admin@example.local", displayName: "Administrator", role: "admin" },
+  { id: "kitchen-1", email: "kitchen@example.local", displayName: "Kitchen", role: "kitchen" },
+  { id: "driver-1", email: "driver@example.local", displayName: "Driver", role: "driver" },
 ];
 
 const linkedAccounts: LinkedAccount[] = [];
 const contentItems: ContentItem[] = [];
 const syncLogs: SyncLog[] = [];
+
+const MENU_SEED: readonly MenuItem[] = [
+  {
+    id: "mi-burger",
+    name: "Classic burger",
+    description: "Beef patty, lettuce, tomato, house sauce.",
+    unitPriceCents: 899,
+    stockRemaining: 40,
+  },
+  {
+    id: "mi-fries",
+    name: "Fries",
+    description: "Crispy salted fries.",
+    unitPriceCents: 349,
+    stockRemaining: 80,
+  },
+  {
+    id: "mi-drink",
+    name: "Iced tea",
+    description: "House iced tea.",
+    unitPriceCents: 249,
+    stockRemaining: 60,
+  },
+];
+
+function cloneMenu(): MenuItem[] {
+  return MENU_SEED.map((item) => ({ ...item }));
+}
+
+let menuItems: MenuItem[] = cloneMenu();
+const foodOrders: FoodOrder[] = [];
+let foodOrderSeq = 1;
+
+export function __resetFoodStoreForTests(): void {
+  menuItems = cloneMenu();
+  foodOrders.length = 0;
+  foodOrderSeq = 1;
+}
 
 export const db = {
   getUserById(id: string): User | null {
@@ -97,6 +144,61 @@ export const db = {
   createSyncLog(log: SyncLog): SyncLog {
     syncLogs.push(log);
     return log;
+  },
+
+  getPublicMenu(): MenuItem[] {
+    return menuItems.filter((item) => item.stockRemaining > 0);
+  },
+
+  listAllMenuItems(): MenuItem[] {
+    return menuItems.map((item) => ({ ...item }));
+  },
+
+  getMenuItemById(id: string): MenuItem | null {
+    return menuItems.find((item) => item.id === id) ?? null;
+  },
+
+  tryDecrementStock(menuItemId: string, quantity: number): boolean {
+    const item = menuItems.find((m) => m.id === menuItemId);
+    if (!item || item.stockRemaining < quantity) {
+      return false;
+    }
+    const index = menuItems.findIndex((m) => m.id === menuItemId);
+    const next: MenuItem = { ...item, stockRemaining: item.stockRemaining - quantity };
+    menuItems = [...menuItems.slice(0, index), next, ...menuItems.slice(index + 1)];
+    return true;
+  },
+
+  createFoodOrder(order: FoodOrder): FoodOrder {
+    foodOrders.push(order);
+    return order;
+  },
+
+  getFoodOrderById(id: string): FoodOrder | null {
+    return foodOrders.find((o) => o.id === id) ?? null;
+  },
+
+  updateFoodOrder(id: string, patch: Partial<Pick<FoodOrder, "status" | "driverUserId" | "updatedAt">>): FoodOrder | null {
+    const index = foodOrders.findIndex((o) => o.id === id);
+    if (index < 0) {
+      return null;
+    }
+    const existing = foodOrders[index];
+    const updated: FoodOrder = { ...existing, ...patch, updatedAt: nowIso() };
+    foodOrders.splice(index, 1, updated);
+    return updated;
+  },
+
+  listFoodOrders(): FoodOrder[] {
+    return [...foodOrders].sort(
+      (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime(),
+    );
+  },
+
+  nextFoodOrderId(): string {
+    const id = `ord-${foodOrderSeq}`;
+    foodOrderSeq += 1;
+    return id;
   },
 };
 

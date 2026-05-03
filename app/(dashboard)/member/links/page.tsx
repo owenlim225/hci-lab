@@ -12,22 +12,7 @@ type LinkedAccount = {
   connectedAt: string;
 };
 
-const INITIAL_LINKED_ACCOUNTS: LinkedAccount[] = [
-  {
-    id: "acct-1",
-    provider: "Facebook",
-    username: "gdc.community",
-    status: "Connected",
-    connectedAt: "2026-04-25",
-  },
-  {
-    id: "acct-2",
-    provider: "Instagram",
-    username: "@uphslgdc",
-    status: "Reauth Required",
-    connectedAt: "2026-04-10",
-  },
-];
+const INITIAL_LINKED_ACCOUNTS: LinkedAccount[] = [];
 
 export default function MemberLinksPage() {
   const [linkedAccounts, setLinkedAccounts] = useState<LinkedAccount[]>(
@@ -133,7 +118,7 @@ export default function MemberLinksPage() {
                 id="username"
                 value={username}
                 onChange={(event) => setUsername(event.target.value)}
-                placeholder="e.g. @uphslgdc"
+                placeholder="e.g. @yourhandle"
                 className="w-full rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-900"
                 required
               />

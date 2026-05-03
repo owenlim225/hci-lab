@@ -1,0 +1,16 @@
+{
+  "terminal.integrated.env.windows": {
+    "ANTHROPIC_AUTH_TOKEN": "freecc",
+    "ANTHROPIC_BASE_URL": "http://localhost:8082"
+  },
+  "claudeCode.environmentVariables": [
+    {
+      "name": "ANTHROPIC_AUTH_TOKEN",
+      "value": "freecc"
+    },
+    {
+      "name": "ANTHROPIC_BASE_URL",
+      "value": "http://localhost:8082"
+    }
+  ]
+}

@@ -10,22 +10,7 @@ type Row = {
   status: "pending" | "approved" | "rejected";
 };
 
-const INITIAL_ROWS: Row[] = [
-  {
-    id: "l1",
-    member: "John Rivera",
-    provider: "itch.io",
-    profile: "john-plays",
-    status: "pending",
-  },
-  {
-    id: "l2",
-    member: "Maria Santos",
-    provider: "medium",
-    profile: "@maria.gdc",
-    status: "pending",
-  },
-];
+const INITIAL_ROWS: Row[] = [];
 
 export default function AdminLinksPage() {
   const [rows, setRows] = useState(INITIAL_ROWS);

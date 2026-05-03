@@ -13,48 +13,7 @@ type Project = {
   updatedAt: string;
 };
 
-const PROJECTS: Project[] = [
-  {
-    id: "skyline-raid",
-    title: "Skyline Raid",
-    summary: "Co-op arcade shooter where teams defend floating city cores.",
-    members: ["Althea Ramos", "Noel Mendez", "Ivy Cruz"],
-    platforms: ["PC", "Web"],
-    mediaType: "gameplay",
-    tags: ["multiplayer", "arcade", "action"],
-    updatedAt: "2026-04-21",
-  },
-  {
-    id: "echoes-below",
-    title: "Echoes Below",
-    summary: "Narrative puzzle game set inside a submerged library.",
-    members: ["Ethan Lim", "Justine Garcia"],
-    platforms: ["PC"],
-    mediaType: "teaser",
-    tags: ["story", "puzzle", "atmospheric"],
-    updatedAt: "2026-04-15",
-  },
-  {
-    id: "barangay-dash",
-    title: "Barangay Dash",
-    summary: "Endless runner inspired by local culture and landmarks.",
-    members: ["Mika Torres", "Noel Mendez"],
-    platforms: ["Android", "Web"],
-    mediaType: "screenshot",
-    tags: ["mobile", "casual", "runner"],
-    updatedAt: "2026-04-10",
-  },
-  {
-    id: "rift-and-root",
-    title: "Rift & Root",
-    summary: "Turn-based strategy prototype with ecosystem mechanics.",
-    members: ["Althea Ramos", "Ralph Yu"],
-    platforms: ["PC"],
-    mediaType: "gameplay",
-    tags: ["strategy", "prototype", "systems"],
-    updatedAt: "2026-04-07",
-  },
-];
+const PROJECTS: Project[] = [];
 
 const ALL = "All";
 
@@ -98,14 +57,14 @@ export default function ProjectsPage() {
       <section className="mx-auto w-full max-w-6xl px-6 py-12 md:py-16">
         <header className="space-y-3">
           <p className="text-sm font-medium uppercase tracking-[0.2em] text-emerald-300">
-            Club Projects
+            Projects
           </p>
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-            Discover what our teams are building
+            Project catalog
           </h1>
           <p className="max-w-3xl text-zinc-300">
-            Filter by member, platform, media type, or tag to explore submitted
-            project highlights.
+            Add entries to the <code className="text-emerald-300/90">PROJECTS</code> array
+            in this file, or replace it with data from your backend.
           </p>
         </header>
 
@@ -144,6 +103,12 @@ export default function ProjectsPage() {
         </p>
 
         <section className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredProjects.length === 0 && (
+            <p className="col-span-full rounded-2xl border border-dashed border-zinc-700 bg-zinc-900/40 px-6 py-12 text-center text-zinc-400">
+              No projects yet. Populate <code className="text-emerald-300/90">PROJECTS</code>{" "}
+              above to list them here.
+            </p>
+          )}
           {filteredProjects.map((project) => (
             <article
               key={project.id}

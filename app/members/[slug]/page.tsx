@@ -24,73 +24,7 @@ type MemberProfile = {
   approvedContent: MemberContent[];
 };
 
-const MEMBERS: MemberProfile[] = [
-  {
-    slug: "althea-ramos",
-    name: "Althea Ramos",
-    role: "Gameplay Programmer",
-    bio: "Builds systems-heavy mechanics and mentors first-year members in Unity workflows.",
-    yearLevel: "3rd Year BSCS",
-    connectedPlatforms: [
-      { label: "GitHub", handle: "@althear-dev", href: "https://github.com" },
-      { label: "itch.io", handle: "althea-gdc", href: "https://itch.io" },
-      {
-        label: "YouTube",
-        handle: "@AltheaBuildsGames",
-        href: "https://youtube.com",
-      },
-    ],
-    approvedContent: [
-      {
-        id: "ct-001",
-        title: "Skyline Raid Co-op Loop Trailer",
-        project: "Skyline Raid",
-        contentType: "trailer",
-        status: "approved",
-        publishedAt: "2026-04-18",
-        excerpt:
-          "A 90-second trailer showing squad abilities, wave escalation, and boss encounters.",
-      },
-      {
-        id: "ct-002",
-        title: "Rift & Root Combat Prototype Devlog",
-        project: "Rift & Root",
-        contentType: "devlog",
-        status: "approved",
-        publishedAt: "2026-04-09",
-        excerpt:
-          "Breakdown of turn-order mechanics, unit counters, and map terrain interactions.",
-      },
-    ],
-  },
-  {
-    slug: "noel-mendez",
-    name: "Noel Mendez",
-    role: "Technical Artist",
-    bio: "Creates shader-driven visual style guides and supports optimization on low-end devices.",
-    yearLevel: "2nd Year BSIT",
-    connectedPlatforms: [
-      {
-        label: "ArtStation",
-        handle: "noel-mendez",
-        href: "https://www.artstation.com",
-      },
-      { label: "itch.io", handle: "noel-gdc", href: "https://itch.io" },
-    ],
-    approvedContent: [
-      {
-        id: "ct-003",
-        title: "Barangay Dash Environment Screenshot Set",
-        project: "Barangay Dash",
-        contentType: "screenshot-set",
-        status: "approved",
-        publishedAt: "2026-04-12",
-        excerpt:
-          "Curated screenshots highlighting stylized lighting and modular street assets.",
-      },
-    ],
-  },
-];
+const MEMBERS: MemberProfile[] = [];
 
 type MemberPageProps = {
   params: Promise<{ slug: string }>;

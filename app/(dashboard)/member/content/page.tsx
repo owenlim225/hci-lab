@@ -10,29 +10,7 @@ type ContentItem = {
   lastSynced: string;
 };
 
-const INITIAL_CONTENT: ContentItem[] = [
-  {
-    id: "cnt-1",
-    title: "GDC Orientation Highlights",
-    platform: "Facebook",
-    visibility: true,
-    lastSynced: "5 mins ago",
-  },
-  {
-    id: "cnt-2",
-    title: "Tournament Teaser Clip",
-    platform: "TikTok",
-    visibility: false,
-    lastSynced: "12 mins ago",
-  },
-  {
-    id: "cnt-3",
-    title: "Weekly Event Poster",
-    platform: "Instagram",
-    visibility: true,
-    lastSynced: "2 hours ago",
-  },
-];
+const INITIAL_CONTENT: ContentItem[] = [];
 
 export default function MemberContentPage() {
   const [lastRefresh, setLastRefresh] = useState<string>("Never");

@@ -10,22 +10,7 @@ type Row = {
   status: "pending" | "approved" | "needs_changes" | "rejected";
 };
 
-const INITIAL_ROWS: Row[] = [
-  {
-    id: "c1",
-    title: "Skyline Raid",
-    member: "Althea Ramos",
-    provider: "itch.io",
-    status: "pending",
-  },
-  {
-    id: "c2",
-    title: "Campus Jam Recap",
-    member: "Noel Mendez",
-    provider: "medium",
-    status: "needs_changes",
-  },
-];
+const INITIAL_ROWS: Row[] = [];
 
 export default function AdminContentPage() {
   const [rows, setRows] = useState(INITIAL_ROWS);

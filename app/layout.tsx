@@ -13,9 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "UPHSL Game Developers Club",
-  description:
-    "Official public site of the UPHSL Game Developers Club featuring projects, members, and community updates.",
+  title: "HCI Lab",
+  description: "Project site. Replace this description in app/layout.tsx.",
 };
 
 export default function RootLayout({
