@@ -1,0 +1,9 @@
+{
+  "slug": "home",
+  "headline": "Your landing headline goes here.",
+  "subheadline": "Replace this copy with your lab or project introduction.",
+  "bodyParagraphs": [
+    "Put longer narrative blocks in this array — one string per paragraph.",
+    "Add more JSON files under content/pages/ for other routes as needed."
+  ]
+}
