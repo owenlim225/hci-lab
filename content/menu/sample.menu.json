@@ -1,0 +1,25 @@
+{
+  "items": [
+    {
+      "id": "mi-burger",
+      "name": "Classic burger",
+      "description": "Beef patty, lettuce, tomato, house sauce.",
+      "unitPriceCents": 899,
+      "stockRemaining": 40
+    },
+    {
+      "id": "mi-fries",
+      "name": "Fries",
+      "description": "Crispy salted fries.",
+      "unitPriceCents": 349,
+      "stockRemaining": 80
+    },
+    {
+      "id": "mi-drink",
+      "name": "Iced tea",
+      "description": "House iced tea.",
+      "unitPriceCents": 249,
+      "stockRemaining": 60
+    }
+  ]
+}

@@ -1,4 +1,10 @@
 import {
+  DEFAULT_FOOD_MENU_SEED,
+  isFoodMenuDiskSourceEnabled,
+  loadFoodMenuFromJsonFile,
+  resolveFoodMenuJsonPath,
+} from "@/lib/backend/food-menu-disk";
+import {
   ContentItem,
   FoodOrder,
   LinkedAccount,
@@ -8,6 +14,22 @@ import {
 } from "@/lib/backend/types";
 
 const nowIso = () => new Date().toISOString();
+
+function resolveInitialMenuSeed(): readonly MenuItem[] {
+  if (!isFoodMenuDiskSourceEnabled()) {
+    return DEFAULT_FOOD_MENU_SEED;
+  }
+  const path = resolveFoodMenuJsonPath();
+  try {
+    return loadFoodMenuFromJsonFile(path);
+  } catch (cause) {
+    const message = cause instanceof Error ? cause.message : String(cause);
+    throw new Error(
+      `HCI_FOOD_MENU_SOURCE=disk but menu JSON could not be loaded from ${path}: ${message}`,
+      { cause },
+    );
+  }
+}
 
 const users: User[] = [
   { id: "member-1", email: "member@example.local", displayName: "Member", role: "member" },
@@ -20,32 +42,21 @@ const linkedAccounts: LinkedAccount[] = [];
 const contentItems: ContentItem[] = [];
 const syncLogs: SyncLog[] = [];
 
-const MENU_SEED: readonly MenuItem[] = [
-  {
-    id: "mi-burger",
-    name: "Classic burger",
-    description: "Beef patty, lettuce, tomato, house sauce.",
-    unitPriceCents: 899,
-    stockRemaining: 40,
-  },
-  {
-    id: "mi-fries",
-    name: "Fries",
-    description: "Crispy salted fries.",
-    unitPriceCents: 349,
-    stockRemaining: 80,
-  },
-  {
-    id: "mi-drink",
-    name: "Iced tea",
-    description: "House iced tea.",
-    unitPriceCents: 249,
-    stockRemaining: 60,
-  },
-];
+const MENU_SEED: readonly MenuItem[] = resolveInitialMenuSeed();
 
 function cloneMenu(): MenuItem[] {
   return MENU_SEED.map((item) => ({ ...item }));
+}
+
+/**
+ * Replaces in-memory menu items with a fresh parse from `content/menu/` (or `HCI_FOOD_MENU_PATH`).
+ * Use the POST `/api/food/demo/reload-menu` handler so disk updates are always explicit.
+ */
+export function reloadFoodMenuFromDisk(): { path: string; items: MenuItem[] } {
+  const path = resolveFoodMenuJsonPath();
+  const parsed = loadFoodMenuFromJsonFile(path);
+  menuItems = parsed.map((item) => ({ ...item }));
+  return { path, items: menuItems.map((item) => ({ ...item })) };
 }
 
 let menuItems: MenuItem[] = cloneMenu();

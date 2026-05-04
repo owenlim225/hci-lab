@@ -7,7 +7,7 @@ import { parseMenuDocument, parseSitePageCopy } from "@/lib/content";
 describe("parseMenuDocument", () => {
   it("parses sample.menu.json", () => {
     const items = parseMenuDocument(sampleMenu);
-    expect(items).toHaveLength(2);
+    expect(items).toHaveLength(3);
     expect(items[0]?.id).toBe("mi-burger");
     expect(items[1]?.unitPriceCents).toBe(349);
   });
