@@ -20,7 +20,7 @@ Details: [`docs/superpowers/NOTICE.md`](docs/superpowers/NOTICE.md).
 
 # Everything Claude Code (ECC) — Agent Instructions
 
-This is a **production-ready AI coding plugin** providing 48 specialized agents, 183 skills, 79 commands, and automated hook workflows for software development.
+ECC-style tooling lives under `.cursor/`: agent prompts in [`.cursor/agents/`](.cursor/agents/), skills in [`.cursor/skills/`](.cursor/skills/), slash commands in [`.cursor/commands/`](.cursor/commands/), plus rules and hooks. Stack-specific agents/commands were trimmed for this Next.js/TypeScript-focused repo.
 
 **Version:** 1.10.0
 
@@ -38,30 +38,30 @@ This is a **production-ready AI coding plugin** providing 48 specialized agents,
 |-------|---------|-------------|
 | planner | Implementation planning | Complex features, refactoring |
 | architect | System design and scalability | Architectural decisions |
+| code-architect | Feature architecture from codebase patterns | Blueprint before multi-file work |
 | tdd-guide | Test-driven development | New features, bug fixes |
 | code-reviewer | Code quality and maintainability | After writing/modifying code |
+| typescript-reviewer | TypeScript/JavaScript review | TS/JS and Next.js code |
 | security-reviewer | Vulnerability detection | Before commits, sensitive code |
 | build-error-resolver | Fix build/type errors | When build fails |
+| database-reviewer | PostgreSQL/Supabase specialist | Schema design, query optimization |
+| python-reviewer | Python code review | Python scripts or backends |
+| docs-lookup | Documentation lookup via Context7 | API/docs questions |
+| doc-updater | Documentation and codemaps | Updating docs |
 | e2e-runner | End-to-end Playwright testing | Critical user flows |
 | refactor-cleaner | Dead code cleanup | Code maintenance |
-| doc-updater | Documentation and codemaps | Updating docs |
-| cpp-reviewer | C/C++ code review | C and C++ projects |
-| cpp-build-resolver | C/C++ build errors | C and C++ build failures |
-| docs-lookup | Documentation lookup via Context7 | API/docs questions |
-| go-reviewer | Go code review | Go projects |
-| go-build-resolver | Go build errors | Go build failures |
-| kotlin-reviewer | Kotlin code review | Kotlin/Android/KMP projects |
-| kotlin-build-resolver | Kotlin/Gradle build errors | Kotlin build failures |
-| database-reviewer | PostgreSQL/Supabase specialist | Schema design, query optimization |
-| python-reviewer | Python code review | Python projects |
-| java-reviewer | Java and Spring Boot code review | Java/Spring Boot projects |
-| java-build-resolver | Java/Maven/Gradle build errors | Java build failures |
-| loop-operator | Autonomous loop execution | Run loops safely, monitor stalls, intervene |
+| performance-optimizer | Performance analysis | Bottlenecks and bundle size |
 | harness-optimizer | Harness config tuning | Reliability, cost, throughput |
-| rust-reviewer | Rust code review | Rust projects |
-| rust-build-resolver | Rust build errors | Rust build failures |
-| pytorch-build-resolver | PyTorch runtime/CUDA/training errors | PyTorch build/training failures |
-| typescript-reviewer | TypeScript/JavaScript code review | TypeScript/JavaScript projects |
+| loop-operator | Autonomous loop execution | Run loops safely, monitor stalls, intervene |
+| a11y-architect | Accessibility (WCAG) | UI components and audits |
+| code-explorer | Deep codebase tracing | Execution paths and dependencies |
+| code-simplifier | Simplify recent edits | Clarity without behavior change |
+| comment-analyzer | Comment accuracy audit | Comment rot and misleading docs |
+| conversation-analyzer | Transcript analysis | Hook / workflow extraction |
+| pr-test-analyzer | PR test coverage quality | Behavioral coverage gaps |
+| silent-failure-hunter | Swallowed errors audit | Missing error propagation |
+| seo-specialist | Technical SEO | Meta, schema, CWV |
+| type-design-analyzer | Type design review | Encapsulation and invariants |
 
 ## Agent Orchestration
 
@@ -165,14 +165,13 @@ Troubleshoot failures: check test isolation → verify mocks → fix implementat
 ## Project Structure
 
 ```
-agents/          — 48 specialized subagents
-skills/          — 183 workflow skills and domain knowledge
-commands/        — 79 slash commands
-hooks/           — Trigger-based automations
-rules/           — Always-follow guidelines (common + per-language)
-scripts/         — Cross-platform Node.js utilities
-mcp-configs/     — 14 MCP server configurations
-tests/           — Test suite
+.cursor/agents/  — Agent prompts (trimmed for Next.js/TS stack)
+.cursor/skills/  — Workflow skills (browse / invoke via SKILL.md)
+.cursor/commands/ — Slash-command shims (subset trimmed for stack)
+.cursor/hooks/   — Trigger-based automations
+.cursor/rules/   — Guidelines (common alwaysApply + glob-scoped TS/web/python)
+.cursor/scripts/ — Hook helpers and utilities
+tests/           — Test suite (when present)
 ```
 
 `commands/` remains in the repo for compatibility, but the long-term direction is skills-first.

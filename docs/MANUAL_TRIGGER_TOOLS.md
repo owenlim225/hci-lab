@@ -36,15 +36,11 @@ These are the main manual triggers. Type `/` in chat, pick a command, then add y
 
 ### Language/framework-specific helpers
 
+This workspace trimmed stack-specific slash commands for languages not used in product code (Go, Kotlin, Rust, C++, Flutter, Gradle wrappers removed). Restore from git tag `ecc-cursor-pre-trim-*` if needed.
+
 | Trigger | Purpose | Example |
 |---|---|---|
-| `/go-review`, `/go-test`, `/go-build` | Go-specific review/TDD/build | `/go-review` |
 | `/python-review` | Python-focused review | `/python-review` |
-| `/cpp-review`, `/cpp-test`, `/cpp-build` | C++ review/testing/build | `/cpp-build` |
-| `/kotlin-review`, `/kotlin-test`, `/kotlin-build` | Kotlin review/testing/build | `/kotlin-review` |
-| `/rust-review`, `/rust-test`, `/rust-build` | Rust review/testing/build | `/rust-build` |
-| `/flutter-review`, `/flutter-test`, `/flutter-build` | Flutter review/testing/build | `/flutter-test` |
-| `/gradle-build` | Java/Kotlin Gradle build flow | `/gradle-build` |
 
 ### Docs, maintenance, and utility
 
@@ -72,7 +68,7 @@ These are the main manual triggers. Type `/` in chat, pick a command, then add y
 
 ### Specialized workflows available
 
-`/aside`, `/checkpoint`, `/claw`, `/devfleet`, `/eval`, `/feature-dev`, `/gan-build`, `/gan-design`, `/hookify`, `/hookify-configure`, `/hookify-help`, `/hookify-list`, `/jira`, `/pm2`, `/prp-commit`, `/prp-implement`, `/prp-plan`, `/prp-pr`, `/prp-prd`, `/refactor-clean`, `/santa-loop`.
+`/aside`, `/checkpoint`, `/claw`, `/devfleet`, `/eval`, `/feature-dev`, `/hookify`, `/hookify-configure`, `/hookify-help`, `/hookify-list`, `/jira`, `/pm2`, `/prp-commit`, `/prp-implement`, `/prp-plan`, `/prp-pr`, `/prp-prd`, `/refactor-clean`, `/santa-loop`.
 
 Use these when you specifically want that named workflow.
 

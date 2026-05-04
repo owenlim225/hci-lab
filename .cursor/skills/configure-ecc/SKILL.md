@@ -66,7 +66,7 @@ mkdir -p $TARGET/skills $TARGET/rules
 
 ### 2a: Choose Scope (Core vs Niche)
 
-Default to **Core (recommended for new users)** — copy `.agents/skills/*` plus `skills/search-first/` for research-first workflows. This bundle covers engineering, evals, verification, security, strategic compaction, frontend design, and Anthropic cross-functional skills (article-writing, content-engine, market-research, frontend-slides).
+Default to **Core (recommended for new users)** — copy the chosen skill folders from `.cursor/skills/` (this repo’s Cursor surface). For **Claude Code** installs only, a parallel `.agents/skills/*` tree may exist upstream in ECC; this hci-lab workspace is Cursor-first and does not vendor `.agents`. Add `skills/search-first/` when present for research-first workflows. Core covers engineering, evals, verification, security, strategic compaction, frontend design, and cross-functional skills (e.g. article-writing, content-engine, market-research, frontend-slides).
 
 Use `AskUserQuestion` (single select):
 ```
